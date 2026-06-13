@@ -88,24 +88,15 @@ export default function HomePage() {
       {/* ── Trust Bar — Carrier Logos ── */}
       <CarrierCarousel />
 
-      {/* ── Stats ── */}
-      <section className="bg-navy text-white py-16">
+      {/* ── Compare Rates ── */}
+      <section className="bg-navy text-white py-16 md:py-20 text-center">
         <div className="container-main">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {[
-              { number: "30", label: "Years Experience" },
-              { number: "50+", label: "Top Carriers" },
-              { number: "40+", label: "States Licensed" },
-              { number: "Garland, TX", label: "Your Agent" },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <div className="heading-serif text-3xl md:text-5xl text-gold mb-2">
-                  {stat.number}
-                </div>
-                <div className="text-white/70 text-sm uppercase tracking-wider">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+          <h2 className="heading-serif text-3xl md:text-4xl mb-4">
+            Compare Rates from Top Insurers
+          </h2>
+          <p className="text-xl md:text-2xl text-gold font-semibold">
+            Term life insurance as low as <span className="text-white">$13</span>/month
+          </p>
         </div>
       </section>
 

@@ -29,12 +29,11 @@ export default function Footer() {
           <div>
             <h3 className="text-xl heading-serif mb-4">ApplyForLife</h3>
             <p className="text-white/60 text-sm leading-relaxed mb-4">
-              SJL Insurance Agency — Protecting families coast to coast for over 30 years.
-              Licensed in 40+ states. Representing 40+ top carriers.
+              Powered by SJL Insurance Agency — Protecting families coast to coast for over 30 years.
+              Licensed in 40+ states. Representing 30+ top carriers.
             </p>
             <div className="text-white/60 text-sm space-y-1">
-              <p>Garland, TX</p>
-              <p>214-272-2769 Office</p>
+              <p>214-272-2769</p>
               <p>hello@applyforlife.com</p>
               <Link href="/contact" className="text-gold hover:text-gold/80 transition-colors">
                 Get in touch
