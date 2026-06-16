@@ -19,9 +19,9 @@ export default function PermanentLifePage() {
           <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-8">
             Whole Life, Universal Life, and Indexed Universal Life &mdash; find the right fit.
           </p>
-          <Link href="/contact" className="btn btn-primary text-base">
+          <a href="/get-a-quote" className="btn btn-primary text-base">
             Explore Permanent Life Options
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -81,9 +81,9 @@ export default function PermanentLifePage() {
             ))}
           </ul>
           <div className="mt-12 text-center">
-            <Link href="/contact" className="btn btn-primary text-base">
+            <a href="/get-a-quote" className="btn btn-primary text-base">
               Explore Permanent Life Options
-            </Link>
+            </a>
           </div>
         </div>
       </section>

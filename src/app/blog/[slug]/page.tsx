@@ -88,9 +88,9 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="text-charcoal/70 mb-6">
               Seth is here to help. Free quotes, no obligation, real advice.
             </p>
-            <Link href="/contact" className="btn btn-primary">
+            <a href="/get-a-quote" className="btn btn-primary">
               Get Your Free Quote
-            </Link>
+            </a>
           </div>
         </div>
       </article>

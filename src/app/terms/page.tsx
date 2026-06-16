@@ -46,6 +46,8 @@ export default function TermsPage() {
               <li><strong>Opt-out:</strong> Reply &ldquo;STOP&rdquo; at any time to unsubscribe. You will receive a confirmation message and no further SMS messages unless you re-opt in.</li>
               <li><strong>Help:</strong> Reply &ldquo;HELP&rdquo; for assistance, or contact us at seth@sjlagency.com.</li>
               <li><strong>Supported carriers:</strong> SMS is supported by major US carriers including AT&amp;T, Verizon, T-Mobile, and U.S. Cellular.</li>
+                            <li><strong>Carrier disclaimer:</strong> Carriers are not liable for delayed or undelivered messages.</li>
+                            <li><strong>Program name:</strong> SJL Insurance Agency SMS Alerts (ApplyForLife).</li>',
             </ul>
 
             <h2 className="heading-serif text-2xl text-navy mt-8 mb-4">4. Privacy</h2>

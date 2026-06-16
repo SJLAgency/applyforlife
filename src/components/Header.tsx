@@ -36,12 +36,12 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
-            className="btn btn-gold text-sm !py-2 !px-5"
-          >
-            Get Free Quote
-          </Link>
+          <a
+            href="/get-a-quote"
+                        className="btn btn-gold text-sm !py-2 !px-5"
+                      >
+                        GET FREE QUOTE
+          </a>
         </nav>
 
         {/* Mobile Hamburger */}
@@ -74,13 +74,13 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/contact"
-              className="btn btn-gold text-sm text-center mt-2"
-              onClick={() => setMobileOpen(false)}
-            >
-              Get Free Quote
-            </Link>
+            <a
+              href="/get-a-quote"
+                            className="btn btn-gold text-sm text-center mt-2"
+                            onClick={() => setMobileOpen(false)}
+                          >
+                            GET FREE QUOTE
+            </a>
           </div>
         </div>
       )}

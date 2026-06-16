@@ -31,9 +31,9 @@ export default function DisabilityLtcAnnuitiesPage() {
             <p className="text-charcoal/80 text-lg leading-relaxed mb-8">
               Your ability to earn an income is your most valuable asset. Disability income insurance replaces a portion of your income if you&apos;re unable to work due to illness or injury. We represent top carriers for both individual and group disability policies.
             </p>
-            <Link href="/contact" className="btn btn-primary text-base">
+            <a href="/get-a-quote" className="btn btn-primary text-base">
               Protect Your Income
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -47,9 +47,9 @@ export default function DisabilityLtcAnnuitiesPage() {
             <p className="text-charcoal/80 text-lg leading-relaxed mb-8">
               The cost of long term care can deplete a lifetime of savings in months. LTC insurance helps cover the cost of nursing homes, assisted living, and in-home care across the country. We&apos;ll help you find a policy that fits your budget and protects your retirement.
             </p>
-            <Link href="/contact" className="btn btn-gold text-base">
+            <a href="/get-a-quote" className="btn btn-gold text-base">
               Explore LTC Options
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -63,9 +63,9 @@ export default function DisabilityLtcAnnuitiesPage() {
             <p className="text-charcoal/80 text-lg leading-relaxed mb-8">
               Want guaranteed retirement income you can&apos;t outlive? Annuities provide steady, predictable payments for life. We offer fixed, indexed, and variable annuities from top-rated carriers &mdash; designed to help you retire with confidence.
             </p>
-            <Link href="/contact" className="btn btn-outline text-base">
+            <a href="/get-a-quote" className="btn btn-outline text-base">
               Compare Annuity Rates
-            </Link>
+            </a>
           </div>
         </div>
       </section>

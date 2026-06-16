@@ -15,7 +15,7 @@ const footerLinks = {
   ],
   Resources: [
     { href: '/blog', label: 'Blog' },
-    { href: '/contact', label: 'Get a Quote' },
+    { href: '/get-a-quote', label: 'Get a Quote' },
     { href: '/term-life', label: 'Compare Rates' },
   ],
 };
@@ -35,9 +35,9 @@ export default function Footer() {
             <div className="text-white/60 text-sm space-y-1">
               <p>214-272-2769</p>
               <p>hello@applyforlife.com</p>
-              <Link href="/contact" className="text-gold hover:text-gold/80 transition-colors">
-                Get in touch
-              </Link>
+              <a href="/get-a-quote" className="text-gold hover:text-gold/80 transition-colors">
+                Get a Quote
+              </a>
             </div>
           </div>
 
@@ -51,11 +51,11 @@ export default function Footer() {
                 {links.map((link) => (
                   <li key={link.label}>
                     <Link
-                      href={link.href}
-                      className="text-white/60 hover:text-white transition-colors text-sm"
-                    >
-                      {link.label}
-                    </Link>
+                     href={link.href}
+                     className="text-white/60 hover:text-white transition-colors text-sm"
+                   >
+                     {link.label}
+                   </Link>
                   </li>
                 ))}
               </ul>

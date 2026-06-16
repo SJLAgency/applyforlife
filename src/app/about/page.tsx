@@ -90,9 +90,9 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="bg-white py-20 md:py-24 text-center">
         <div className="container-main">
-          <Link href="/contact" className="btn btn-primary text-base">
+          <a href="/get-a-quote" className="btn btn-primary text-base">
             Get Your Free Quote
-          </Link>
+          </a>
         </div>
       </section>
     </>

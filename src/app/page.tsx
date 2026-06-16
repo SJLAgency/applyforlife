@@ -55,9 +55,9 @@ export default function HomePage() {
             Life &bull; Disability &bull; Long Term Care &bull; Annuities &mdash; Compare rates from 50+ top carriers.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/contact" className="btn btn-gold text-base shadow-xl hover:shadow-gold/20">
+            <a href="/get-a-quote" className="btn btn-gold text-base shadow-xl hover:shadow-gold/20">
               Get My Free Quote
-            </Link>
+            </a>
             <Link
               href="/term-life"
               className="btn border-2 border-white/40 text-white hover:bg-white/10 text-base"
@@ -181,9 +181,9 @@ export default function HomePage() {
           <h2 className="heading-serif text-3xl md:text-4xl mb-8">
             Ready to protect what matters most?
           </h2>
-          <Link href="/contact" className="btn btn-primary text-base">
+          <a href="/get-a-quote" className="btn btn-primary text-base">
             Get My Free Quote
-          </Link>
+          </a>
         </div>
       </section>
     </>

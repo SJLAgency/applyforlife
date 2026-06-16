@@ -19,9 +19,9 @@ export default function TermLifePage() {
           <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-8">
             Lock in low rates for 10, 20, or 30 years. Coverage from $100K to $10M+.
           </p>
-          <Link href="/contact" className="btn btn-primary text-base">
+          <a href="/get-a-quote" className="btn btn-primary text-base">
             Compare Term Life Rates
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -157,9 +157,9 @@ export default function TermLifePage() {
             ))}
           </ul>
           <div className="mt-12 text-center">
-            <Link href="/contact" className="btn btn-primary text-base">
+            <a href="/get-a-quote" className="btn btn-primary text-base">
               Compare Term Life Rates
-            </Link>
+            </a>
           </div>
         </div>
       </section>

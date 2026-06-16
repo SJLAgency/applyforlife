@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -49,9 +48,9 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
           rel="stylesheet"
         />
+        <script src="https://pinney.insureio.com:443/quoting/widgets/1048.js" defer></script>
       </head>
       <body className="min-h-full flex flex-col">
-        <Script src="https://pinney.insureio.com:443/quoting/widgets/1048.js" strategy="beforeInteractive" />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
