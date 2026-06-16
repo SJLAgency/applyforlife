@@ -97,6 +97,9 @@ export default function HomePage() {
           <p className="text-xl md:text-2xl text-gold font-semibold">
             Term life insurance as low as <span className="text-white">$13</span>/month
           </p>
+          <p className="text-white/80 max-w-xl mx-auto mt-4">
+            You may qualify for up to $10 million in coverage without the hassle of a medical exam
+          </p>
         </div>
       </section>
 

@@ -17,7 +17,7 @@ export default function TermLifePage() {
             Term Life Insurance &mdash; Affordable Protection When Your Family Needs It Most
           </h1>
           <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-8">
-            Lock in low rates for 10, 20, or 30 years. Coverage from $100K to $5M+.
+            Lock in low rates for 10, 20, or 30 years. Coverage from $100K to $10M+.
           </p>
           <Link href="/contact" className="btn btn-primary text-base">
             Compare Term Life Rates
@@ -31,7 +31,7 @@ export default function TermLifePage() {
           <div className="bg-cream rounded-xl p-8 md:p-12 max-w-2xl mx-auto text-center border border-gold/20">
             <p className="text-navy/60 text-sm uppercase tracking-wider mb-2">Rate Example</p>
             <p className="heading-serif text-2xl md:text-3xl text-navy">
-              $500,000 coverage for a healthy 35-year-old starts at just <span className="text-sage">$XX/month</span>
+              $500,000 coverage for a healthy 35-year-old male starts at just <span className="text-sage">$13/month</span>
             </p>
             <p className="text-charcoal/60 text-sm mt-3">Rates vary by age, health, and coverage amount. Get your exact quote.</p>
           </div>
@@ -46,22 +46,95 @@ export default function TermLifePage() {
           <p className="text-charcoal/80 text-lg leading-relaxed max-w-4xl mb-10">
             Term life insurance is straightforward: you choose a coverage period (10, 20, or 30 years), and if something happens to you during that term, your family receives a tax-free lump sum. It&apos;s the most affordable way to make sure your mortgage, your kids&apos; college, and your family&apos;s future are protected.
           </p>
-          <h3 className="text-xl font-semibold text-navy mb-4">
-            Why Term Life Works for Most Families:
+          <h3 className="heading-serif text-2xl md:text-3xl text-navy mb-6">
+            Why Term Life Works for Most Families
           </h3>
-          <ul className="grid md:grid-cols-2 gap-3 max-w-3xl">
+          <p className="text-charcoal/80 text-lg leading-relaxed max-w-4xl mb-10">
+            Term life insurance is built for real family budgets. It gives you the
+            coverage you need at a price that leaves room for everything else &mdash;
+            the mortgage, the tuition, the day-to-day.
+          </p>
+          <div className="grid md:grid-cols-2 gap-6 max-w-5xl">
             {[
-              "Most affordable type of life insurance",
-              "Fixed premiums that never go up",
-              "Choose the exact coverage length you need",
-              "Convert to permanent coverage later if you want",
+              {
+                icon: "💰",
+                title: "Most Affordable Coverage",
+                desc: "Term life costs a fraction of permanent insurance, freeing up budget for other financial priorities while still providing substantial protection.",
+              },
+              {
+                icon: "🔒",
+                title: "Fixed Premiums That Never Go Up",
+                desc: "Your rate is locked in for the entire term. No surprises at renewal &mdash; what you pay in year 1 is what you pay in year 20.",
+              },
+              {
+                icon: "📋",
+                title: "Choose Your Exact Coverage Length",
+                desc: "10, 20, or 30 years &mdash; match your term to your mortgage, your kids&apos; ages, or your retirement timeline.",
+              },
+              {
+                icon: "🔄",
+                title: "Convert to Permanent Later",
+                desc: "Most term policies let you convert to whole or universal life without a new medical exam &mdash; a safety net if your needs change.",
+              },
             ].map((item) => (
-              <li key={item} className="flex items-start gap-3 text-charcoal/80">
-                <span className="text-sage mt-0.5 shrink-0">✅</span>
-                <span>{item}</span>
-              </li>
+              <div
+                key={item.title}
+                className="bg-white rounded-xl p-6 border border-gold/20"
+              >
+                <div className="text-3xl mb-3">{item.icon}</div>
+                <h4 className="text-lg font-semibold text-navy mb-2">
+                  {item.title}
+                </h4>
+                <p className="text-charcoal/70 text-sm leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
             ))}
-          </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Term Life Works for Businesses */}
+      <section className="bg-white py-20 md:py-24">
+        <div className="container-main">
+          <h2 className="heading-serif text-3xl md:text-4xl text-navy mb-4">
+            Why Term Life Works for Most Businesses
+          </h2>
+          <div className="gold-divider mb-8" />
+          <p className="text-charcoal/80 text-lg leading-relaxed max-w-4xl mb-10">
+            Term life isn&apos;t just for families &mdash; it&apos;s a practical tool for
+            protecting your business. A single policy can cover a partnership agreement, satisfy
+            a lender, or ensure your company survives the unexpected loss of a key person.
+          </p>
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl">
+            <div className="bg-cream rounded-xl p-6 border border-gold/20">
+              <div className="text-3xl mb-3">🔑</div>
+              <h3 className="text-lg font-semibold text-navy mb-2">Key Person Coverage</h3>
+              <p className="text-charcoal/70 text-sm leading-relaxed">
+                If a critical executive, top salesperson, or technical lead passes away, the
+                financial hit can cripple operations. A term policy on that person gives the
+                business tax-free cash to recruit, replace, and stabilize.
+              </p>
+            </div>
+            <div className="bg-cream rounded-xl p-6 border border-gold/20">
+              <div className="text-3xl mb-3">🤝</div>
+              <h3 className="text-lg font-semibold text-navy mb-2">Buy-Sell Agreements</h3>
+              <p className="text-charcoal/70 text-sm leading-relaxed">
+                Every partnership needs a funded buy-sell. Term life ensures surviving partners
+                have the cash to buy out a deceased owner&apos;s share &mdash; keeping the
+                business in friendly hands and the family fairly compensated.
+              </p>
+            </div>
+            <div className="bg-cream rounded-xl p-6 border border-gold/20">
+              <div className="text-3xl mb-3">🏦</div>
+              <h3 className="text-lg font-semibold text-navy mb-2">Business Loan Collateral</h3>
+              <p className="text-charcoal/70 text-sm leading-relaxed">
+                Lenders often require a life insurance policy as loan collateral &mdash;
+                especially for SBA loans and commercial real estate. Term coverage satisfies
+                that requirement at a fraction of the cost of permanent insurance.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
