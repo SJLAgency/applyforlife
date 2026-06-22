@@ -27,6 +27,16 @@ export default function GetAQuotePage() {
                     '<insureio-embedded-quoter w-id="1048" instance-id="0"></insureio-embedded-quoter>',
                 }}
               />
+
+              {/* SMS Consent */}
+              <div className="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <label className="flex items-start gap-3 cursor-pointer text-sm leading-relaxed text-charcoal/70">
+                  <input type="checkbox" defaultChecked className="mt-0.5 w-4 h-4 shrink-0" />
+                  <span>I consent to receive SMS messages from SJL Insurance Agency regarding my insurance quote at the phone number I provide. Message frequency varies (1-10 msgs/mo). Message &amp; data rates may apply. Reply HELP for help, STOP to opt out. <a href="/privacy" className="text-gold underline">Privacy Policy</a> | <a href="/terms" className="text-gold underline">Terms</a></span>
+                </label>
+              </div>
+
+              <p className="text-center text-sm text-charcoal/50 mt-4">Your information is kept private and secure. By submitting, you agree to be contacted by Seth Legatowicz regarding your quote request.</p>
             </div>
 
             {/* Sidebar Info */}
@@ -53,6 +63,16 @@ export default function GetAQuotePage() {
                     Licensed in 40+ states
                   </li>
                 </ul>
+              </div>
+
+              <div>
+                <h4 className="font-semibold text-navy mb-3">
+                  Start Your Application
+                </h4>
+                <p className="text-sm text-charcoal/70 mb-3">Already have a quote? Apply online:</p>
+                <a href="/ezlifeapp" className="btn btn-gold text-sm text-center w-full">
+                  ✏️ Start Application
+                </a>
               </div>
 
               <div>

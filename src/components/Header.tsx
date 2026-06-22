@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 const navLinks = [
   { href: '/term-life', label: 'Term Life' },
+  { href: '/business-life-insurance', label: 'Business Life' },
   { href: '/permanent-life', label: 'Permanent Life' },
   { href: '/disability-ltc-annuities', label: 'Disability / LTC / Annuities' },
   { href: '/blog', label: 'Blog' },
@@ -27,7 +28,7 @@ export default function Header() {
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-6">
-          {navLinks.slice(0, 4).map((link) => (
+          {navLinks.slice(0, 5).map((link) => (
             <Link
               key={link.href}
               href={link.href}

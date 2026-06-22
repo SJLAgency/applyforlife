@@ -3,6 +3,7 @@ import Link from 'next/link';
 const footerLinks = {
   Products: [
     { href: '/term-life', label: 'Term Life Insurance' },
+    { href: '/business-life-insurance', label: 'Business Life Insurance' },
     { href: '/permanent-life', label: 'Permanent Life Insurance' },
     { href: '/disability-ltc-annuities', label: 'Disability Insurance' },
     { href: '/disability-ltc-annuities', label: 'Long Term Care' },
