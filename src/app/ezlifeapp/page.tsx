@@ -11,13 +11,63 @@ type Beneficiary = {
   ssn: string;
 };
 
+// Invisible origin tracking. Runs client-side only (guarded against SSR).
+// Captures the external referrer, the full landing URL (which carries any
+// UTM/gclid params), parsed UTM params, and the GA4 client id when present.
+function captureOrigin(): Record<string, string> {
+  if (typeof window === "undefined") return {};
+  const url = new URL(window.location.href);
+  const q = url.searchParams;
+  const utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"];
+  const utm: Record<string, string> = {};
+  for (const k of utmKeys) {
+    const v = q.get(k);
+    if (v) utm[k] = v;
+  }
+  // GA4 client id lives in the _ga cookie (GA1.x.CLIENTID)
+  let gaClientId = "";
+  const gaMatch = document.cookie.match(/(?:^|;\s*)_ga=GA[0-9]+\.[0-9]+\.([0-9.]+)/);
+  if (gaMatch) gaClientId = gaMatch[1];
+  const out: Record<string, string> = {
+    referrer: document.referrer || "",
+    referrerDomain: (() => {
+      try { return document.referrer ? new URL(document.referrer).hostname : ""; } catch { return ""; }
+    })(),
+    landingPage: window.location.pathname || "",
+    landingUrl: window.location.href.slice(0, 500) || "",
+    utmSource: utm["utm_source"] || "",
+    utmMedium: utm["utm_medium"] || "",
+    utmCampaign: utm["utm_campaign"] || "",
+    utmTerm: utm["utm_term"] || "",
+    utmContent: utm["utm_content"] || "",
+    gclid: utm["gclid"] || "",
+    fbclid: utm["fbclid"] || "",
+    gaClientId: gaClientId,
+  };
+  // Merge first-visit origin captured earlier in the session (e.g. the lead landed
+  // on a state/blog page from Google, then navigated to this form). The first page
+  // of the session carries the real external referrer/UTM; later internal pages
+  // would only show our own domain as referrer. First-visit wins where it exists.
+  try {
+    const firstRaw = localStorage.getItem("afl_first_origin");
+    if (firstRaw) {
+      const f = JSON.parse(firstRaw);
+      if (f && f.referrer && !out.referrer) out.referrer = f.referrer;
+      if (f && f.referrerDomain && !out.referrerDomain) out.referrerDomain = f.referrerDomain;
+      if (f && f.landingPage) out.landingPage = out.landingPage || f.landingPage;
+      if (!out.utmSource && f.utmSource) { out.utmSource = f.utmSource; out.utmMedium = out.utmMedium || f.utmMedium || ""; out.utmCampaign = out.utmCampaign || f.utmCampaign || ""; }
+    }
+  } catch { /* best-effort */ }
+  return out;
+}
+
 export default function EasyAppPage() {
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
 
-  // Section 2 — Proposed Insured
+  // Section 2, Proposed Insured
   const [insured, setInsured] = useState({
     firstName: "", middleName: "", lastName: "",
     dob: "", sex: "", height: "", weight: "",
@@ -29,7 +79,7 @@ export default function EasyAppPage() {
     annualIncome: "", netWorth: "",
   });
 
-  // Section 3 — Rate & Plan
+  // Section 3, Rate & Plan
   const [rate, setRate] = useState({
     carrier: "", plan: "", faceAmount: "", rateClass: "",
     modalPremium: "", mode: "Annual",
@@ -37,7 +87,7 @@ export default function EasyAppPage() {
     existingInsurance: "", replacement: "", purpose: "",
   });
 
-  // Section 4 — Owner Info
+  // Section 4, Owner Info
   const [owner, setOwner] = useState({
     isInsuredOwner: "Yes",
     ownerName: "", trusteeName: "",
@@ -45,7 +95,7 @@ export default function EasyAppPage() {
     taxId: "", trustDate: "", trustState: "", trustType: "Revocable",
   });
 
-  // Section 5 — Beneficiaries
+  // Section 5, Beneficiaries
   const [beneficiaries, setBeneficiaries] = useState({
     primary1: { fullName: "", dob: "", percent: "", relationship: "", ssn: "" } as Beneficiary,
     primary2: { fullName: "", dob: "", percent: "", relationship: "", ssn: "" } as Beneficiary,
@@ -76,7 +126,7 @@ export default function EasyAppPage() {
       const res = await fetch("/api/submit-ezlife", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ insured, rate, owner, beneficiaries }),
+        body: JSON.stringify({ insured, rate, owner, beneficiaries, tracking: captureOrigin() }),
       });
       const data = await res.json();
       if (data.success) {
@@ -104,7 +154,7 @@ export default function EasyAppPage() {
           <div className="text-5xl mb-4">✅</div>
           <h1 className="heading-serif text-3xl text-navy mb-4">Application Submitted!</h1>
           <p className="text-gray-600 mb-6">
-            Thank you! Your application has been received. Seth Legatowicz will review it
+            Thank you! Your application has been received. Our licensed team will review it
             and be in touch with you shortly to discuss your options.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -125,7 +175,7 @@ export default function EasyAppPage() {
         <div className="container-main text-center">
           <h1 className="heading-serif text-3xl md:text-4xl mb-3">EZLife Application</h1>
           <p className="text-white/80 max-w-xl mx-auto">
-            Complete the application and Seth will take it from here. No obligation — just a quick start.
+            Complete the application and our team will take it from here. No obligation, just a quick start.
           </p>
           <p className="text-gold/70 text-sm mt-2 italic">As seen on TERM4SALE.com</p>
         </div>
@@ -154,7 +204,7 @@ export default function EasyAppPage() {
           <div>
             <div className={sectionClass}>
               <h2 className="heading-serif text-xl text-navy mb-1">Your Information</h2>
-              <p className="text-sm text-gray-500 mb-5">Section 2 — Proposed Insured</p>
+              <p className="text-sm text-gray-500 mb-5">Section 2, Proposed Insured</p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <div>
@@ -235,7 +285,7 @@ export default function EasyAppPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
                   <label className={labelClass}>Email</label>
-                  <input type="email" className={inputClass} value={insured.email} onChange={(e) => updateInsured("email", e.target.value)} placeholder="john@example.com" />
+                  <input type="email" className={inputClass} value={insured.email} onChange={(e) => updateInsured("email", e.target.value)} placeholder="john@example.com" required />
                 </div>
                 <div>
                   <label className={labelClass}>Best Time to Contact</label>
@@ -270,7 +320,7 @@ export default function EasyAppPage() {
                 </div>
                 <div>
                   <label className={labelClass}>Birth Place</label>
-                  <input className={inputClass} value={insured.birthPlace} onChange={(e) => updateInsured("birthPlace", e.target.value)} placeholder="City, State" />
+                  <input className={inputClass} value={insured.birthPlace} onChange={(e) => updateInsured("birthPlace", e.target.value)} placeholder="City, State" required />
                 </div>
               </div>
 
@@ -293,7 +343,7 @@ export default function EasyAppPage() {
 
             <div className="flex justify-end">
               <button onClick={() => setStep(2)} className="btn btn-gold">
-                Next — Rate & Plan →
+                Next, Rate & Plan →
               </button>
             </div>
           </div>
@@ -304,7 +354,7 @@ export default function EasyAppPage() {
           <div>
             <div className={sectionClass}>
               <h2 className="heading-serif text-xl text-navy mb-1">Rate & Plan Information</h2>
-              <p className="text-sm text-gray-500 mb-5">Section 3 — Optional</p>
+              <p className="text-sm text-gray-500 mb-5">Section 3, Optional</p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
@@ -350,20 +400,9 @@ export default function EasyAppPage() {
                   <select className={inputClass} value={rate.paymentPlan} onChange={(e) => updateRate("paymentPlan", e.target.value)}>
                     <option value="Credit">Credit Card</option>
                     <option value="EFT">EFT (Bank Draft)</option>
+                    <option value="Check">Check</option>
                   </select>
                 </div>
-                <div>
-                  <label className={labelClass}>Bind</label>
-                  <select className={inputClass} value={rate.bind} onChange={(e) => updateRate("bind", e.target.value)}>
-                    <option value="No">No</option>
-                    <option value="Yes">Yes</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="mb-4">
-                <label className={labelClass}>Riders</label>
-                <input className={inputClass} value={rate.riders} onChange={(e) => updateRate("riders", e.target.value)} placeholder="e.g. ADB, Waiver of Premium" />
               </div>
 
               <div className="mb-4">
@@ -391,7 +430,7 @@ export default function EasyAppPage() {
                 ← Back
               </button>
               <button onClick={() => setStep(3)} className="btn btn-gold">
-                Next — Owner Info →
+                Next, Owner Info →
               </button>
             </div>
           </div>
@@ -407,8 +446,8 @@ export default function EasyAppPage() {
               <div className="mb-6">
                 <label className={labelClass}>Is the insured the owner of the insurance policy?</label>
                 <select className={inputClass} value={owner.isInsuredOwner} onChange={(e) => updateOwner("isInsuredOwner", e.target.value)}>
-                  <option value="Yes">Yes — Skip this section</option>
-                  <option value="No">No — I need to enter owner/trust info</option>
+                  <option value="Yes">Yes, Skip this section</option>
+                  <option value="No">No, I need to enter owner/trust info</option>
                 </select>
               </div>
 
@@ -478,7 +517,7 @@ export default function EasyAppPage() {
                 ← Back
               </button>
               <button onClick={() => setStep(4)} className="btn btn-gold">
-                Next — Beneficiaries →
+                Next, Beneficiaries →
               </button>
             </div>
           </div>
@@ -489,7 +528,7 @@ export default function EasyAppPage() {
           <div>
             <div className={sectionClass}>
               <h2 className="heading-serif text-xl text-navy mb-1">Beneficiaries</h2>
-              <p className="text-sm text-gray-500 mb-5">Section 5 — All fields optional</p>
+              <p className="text-sm text-gray-500 mb-5">Section 5, All fields optional</p>
 
               {/* Primary #1 */}
               <div className="bg-cream/50 rounded-lg p-4 mb-4 border border-gray-100">
@@ -625,7 +664,7 @@ export default function EasyAppPage() {
         <div className="text-center mt-10 mb-6">
           <div className="gold-divider mx-auto mb-3" />
           <p className="text-xs text-gray-400">
-            <strong className="text-navy">SJL Insurance Agency</strong> &bull; Seth Legatowicz &bull; 214-272-2769 &bull; seth@sjlagency.com
+            <strong className="text-navy">ApplyForLife</strong> &bull; Powered by <strong className="text-navy">SJL Insurance Agency</strong> &bull; 214-272-2769 &bull; applyforlife@sjlagency.com
           </p>
           <p className="text-xs text-gray-400 mt-1 italic">As seen on TERM4SALE.com</p>
         </div>

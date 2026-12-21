@@ -1,16 +1,19 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import BizLeadForm from "@/components/BizLeadForm";
+import HowItWorksSteps from "@/components/HowItWorksSteps";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/business-life-insurance" },
   title: "Business Life Insurance | Key Man, Buy-Sell & Loan Collateral | ApplyForLife",
   description:
-    "Business life insurance solutions — Key Person (Key Man), Buy-Sell Agreement funding, and Loan Collateral coverage. Compare rates from 50+ carriers. 30 years protecting businesses.",
+    "Business life insurance solutions, Key Person (Key Man), Buy-Sell Agreement funding, and Loan Collateral coverage. Compare rates from 30+ carriers. 30 years protecting businesses.",
   keywords:
     "key man life insurance, key person insurance, buy sell agreement life insurance, business loan collateral insurance, business life insurance, key employee insurance",
   openGraph: {
-    title: "Business Life Insurance — Key Man, Buy-Sell & Loan Collateral | ApplyForLife",
+    title: "Business Life Insurance, Key Man, Buy-Sell & Loan Collateral | ApplyForLife",
     description:
-      "Protect your business with the right life insurance. Key person coverage, buy-sell funding, and loan collateral — from 50+ top carriers. Get a free quote.",
+      "Protect your business with the right life insurance. Key person coverage, buy-sell funding, and loan collateral, from 30+ top carriers. Get a free quote.",
     type: "website",
   },
 };
@@ -34,7 +37,7 @@ const benefits = [
       </svg>
     ),
     title: "Replacing Lost Revenue",
-    desc: "Funds to recruit, hire, and train a qualified replacement — without the pressure to sell or liquidate the business.",
+    desc: "Funds to recruit, hire, and train a qualified replacement, without the pressure to sell or liquidate the business.",
   },
   {
     icon: (
@@ -45,7 +48,7 @@ const benefits = [
       </svg>
     ),
     title: "Debt Repayment & Loan Security",
-    desc: "Satisfies lender requirements for SBA loans, commercial mortgages, and lines of credit — keeping loans in good standing.",
+    desc: "Satisfies lender requirements for SBA loans, commercial mortgages, and lines of credit, keeping loans in good standing.",
   },
   {
     icon: (
@@ -56,7 +59,7 @@ const benefits = [
       </svg>
     ),
     title: "Business Continuity",
-    desc: "Ensures your company survives the transition — keeping operations running, partners protected, and obligations met.",
+    desc: "Ensures your company survives the transition, keeping operations running, partners protected, and obligations met.",
   },
   {
     icon: (
@@ -79,7 +82,7 @@ const benefits = [
       </svg>
     ),
     title: "Lender Requirement",
-    desc: "Many commercial lenders and SBA programs require a life insurance policy as collateral — we help you meet that requirement cost-effectively.",
+    desc: "Many commercial lenders and SBA programs require a life insurance policy as collateral, we help you meet that requirement cost-effectively.",
   },
 ];
 
@@ -101,19 +104,19 @@ const faqs = [
   },
   {
     q: "How much key person coverage does my business need?",
-    a: "A common rule of thumb is 5–10× the key person's annual compensation. More precise methods include replacement cost (hiring and training), contribution to revenue (what percentage of revenue they drive), and the multiples-of-income approach. We'll walk you through the right calculation for your situation.",
+    a: "A common rule of thumb is 5-10× the key person's annual compensation. More precise methods include replacement cost (hiring and training), contribution to revenue (what percentage of revenue they drive), and the multiples-of-income approach. We'll walk you through the right calculation for your situation.",
   },
   {
     q: "Can I get coverage without a medical exam?",
-    a: "Yes — many carriers offer no-exam policies up to $500K or more, depending on age and health. These policies cost slightly more but can be issued in days instead of weeks. For larger amounts ($1M+), a paramedical exam is typically required but we handle everything.",
+    a: "Yes, many carriers offer no-exam policies up to $500K or more, depending on age and health. These policies cost slightly more but can be issued in days instead of weeks. For larger amounts ($1M+), a paramedical exam is typically required but we handle everything.",
   },
   {
     q: "Do I need key person insurance if I'm a sole proprietor?",
-    a: "It depends. If your business relies on your personal expertise, licenses, or relationships — and would struggle to operate without you — key person coverage makes sense. It can also fund a succession plan or satisfy a lender's collateral requirement on your business loan.",
+    a: "It depends. If your business relies on your personal expertise, licenses, or relationships, and would struggle to operate without you, key person coverage makes sense. It can also fund a succession plan or satisfy a lender's collateral requirement on your business loan.",
   },
   {
     q: "How long does it take to set up a business life insurance policy?",
-    a: "A no-exam policy can be issued in as little as 2–3 business days. Policies with a paramedical exam typically take 2–4 weeks from application to approval. We'll guide you through every step.",
+    a: "A no-exam policy can be issued in as little as 2-3 business days. Policies with a paramedical exam typically take 2-4 weeks from application to approval. We'll guide you through every step.",
   },
 ];
 
@@ -131,6 +134,7 @@ const coverageCards = [
       "No-exam options available for fast issuance",
     ],
     cta: "Get Key Person Coverage",
+    href: "/key-man-insurance?utm_source=business-life-insurance&utm_medium=site-link",
   },
   {
     id: "buy-sell",
@@ -145,6 +149,7 @@ const coverageCards = [
       "A standard requirement in any well-drafted partnership agreement",
     ],
     cta: "Fund Your Buy-Sell",
+    href: "/get-a-quote?utm_source=business-life-insurance&utm_medium=site-link",
   },
   {
     id: "loan-collateral",
@@ -154,11 +159,12 @@ const coverageCards = [
     points: [
       "Required by many commercial lenders and SBA programs",
       "Protects the lender (and your business) if a guarantor passes away",
-      "Term coverage — the most cost-effective way to meet collateral requirements",
+      "Term coverage, the most cost-effective way to meet collateral requirements",
       "Policy amount typically matches or exceeds the loan value",
       "Can be assigned to the lender as collateral",
     ],
     cta: "Secure Your Loan",
+    href: "/get-a-quote?utm_source=business-life-insurance&utm_medium=site-link",
   },
 ];
 
@@ -178,17 +184,16 @@ export default function BusinessLifeInsurancePage() {
             Business Life Insurance
           </div>
           <h1 className="heading-serif text-3xl md:text-5xl lg:text-6xl leading-tight mb-6 max-w-4xl mx-auto">
-            Protect Your Business with the Right Life Insurance
+            Business Life Insurance Designed for What You&apos;re Building
           </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-6">
-            Key Person (Key Man) coverage &bull; Buy-Sell Agreement funding &bull; Loan Collateral insurance &mdash;
-            customized for your business from 50+ top carriers.
+          <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
+            Compare coverage from 30+ top carriers in minutes. Our licensed team matches your business size, debt structure, and growth plan, nationwide, digital, and built for founders who move fast.
           </p>
           <p className="text-white/60 text-sm max-w-2xl mx-auto mb-10">
             Business-owned. Business-paid. Business-beneficiary. Compare rates in 2 minutes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/get-a-quote" className="btn btn-primary text-base">
+            <a href="/get-a-quote?utm_source=business-life-insurance&utm_medium=site-link" className="btn btn-primary text-base">
               Get a Free Quote
             </a>
             <a href="#how-it-works" className="btn btn-outline text-base !text-white !border-white/40 hover:!border-white">
@@ -198,7 +203,7 @@ export default function BusinessLifeInsurancePage() {
           <div className="mt-8 flex items-center justify-center gap-6 text-white/50 text-xs">
             <span>30+ Years Experience</span>
             <span className="w-px h-4 bg-white/20" />
-            <span>50+ Carriers</span>
+            <span>30+ Carriers</span>
             <span className="w-px h-4 bg-white/20" />
             <span>Licensed in 40+ States</span>
           </div>
@@ -210,7 +215,7 @@ export default function BusinessLifeInsurancePage() {
         <div className="container-main">
           <div className="text-center mb-14">
             <h2 className="heading-serif text-3xl md:text-4xl text-navy mb-4">
-              Why Businesses Choose Business Life Insurance
+              Why Businesses Need Life Insurance Protection
             </h2>
             <div className="gold-divider mx-auto" />
           </div>
@@ -248,21 +253,45 @@ export default function BusinessLifeInsurancePage() {
             <ul className="space-y-4 mb-8">
               <li className="flex items-start gap-3 text-charcoal/80">
                 <span className="text-gold font-bold mt-0.5 shrink-0">✦</span>
-                <span><strong>Key Person (Key Man) Insurance</strong> &mdash; Protects against the financial loss of a critical employee, executive, or owner.</span>
+                <span><strong>Key Person (Key Man) Insurance</strong> protects against the financial loss of a critical employee, executive, or owner.</span>
               </li>
               <li className="flex items-start gap-3 text-charcoal/80">
                 <span className="text-gold font-bold mt-0.5 shrink-0">✦</span>
-                <span><strong>Buy-Sell Agreement Funding</strong> &mdash; Ensures surviving business partners have the cash to buy out a deceased owner&apos;s share.</span>
+                <span><strong>Buy-Sell Agreement Funding</strong> ensures surviving business partners have the cash to buy out a deceased owner&apos;s share.</span>
               </li>
               <li className="flex items-start gap-3 text-charcoal/80">
                 <span className="text-gold font-bold mt-0.5 shrink-0">✦</span>
-                <span><strong>Loan Collateral Insurance</strong> &mdash; Satisfies lender requirements for SBA loans, commercial mortgages, and business lines of credit.</span>
+                <span><strong>Loan Collateral Insurance</strong> satisfies lender requirements for SBA loans, commercial mortgages, and business lines of credit.</span>
               </li>
             </ul>
             <p className="text-charcoal/80 text-lg leading-relaxed">
-              The death benefit is generally received <strong>income tax-free</strong> by the business,
+              The death benefit is generally received <strong>income tax-free</strong>{" "}by the business,
                providing liquidity exactly when it&apos;s needed most.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ───── LEAD CAPTURE FORM ───── */}
+      <section className="bg-navy text-white py-16 md:py-20">
+        <div className="container-main">
+          <div className="max-w-2xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="heading-serif text-3xl md:text-4xl mb-4">
+                Get Your Free Business Protection Review
+              </h2>
+              <div className="w-16 h-0.5 bg-gold mx-auto mb-6" />
+              <p className="text-white/70 text-sm">
+                No obligation. No pressure. Compare rates from 30+ top carriers.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl p-8 shadow-lg">
+              <h3 className="heading-serif text-2xl text-navy mb-2 text-center">Request Your Free Review</h3>
+              <p className="text-charcoal/60 text-sm text-center mb-8">
+                I&apos;ll personally review your situation and recommend the right solution. Most quotes returned within 24 hours.
+              </p>
+              <BizLeadForm />
+            </div>
           </div>
         </div>
       </section>
@@ -300,7 +329,10 @@ export default function BusinessLifeInsurancePage() {
                         </li>
                       ))}
                     </ul>
-                    <a href="/get-a-quote" className="btn btn-primary text-sm">
+                    <a
+                      href={card.href || "/get-a-quote?utm_source=business-life-insurance&utm_medium=site-link"}
+                      className="btn btn-primary text-sm"
+                    >
                       {card.cta}
                     </a>
                   </div>
@@ -356,11 +388,11 @@ export default function BusinessLifeInsurancePage() {
 
           <p className="text-charcoal/50 text-xs text-center mt-4 max-w-3xl mx-auto">
             Rates shown are annual premiums. No-exam policies available at slightly higher rates. 
-            Quotes for larger amounts ($1M–$10M+) and custom terms available on request.
+            Quotes for larger amounts ($1M-$10M+) and custom terms available on request.
           </p>
 
           <div className="text-center mt-10">
-            <a href="/get-a-quote" className="btn btn-primary text-base">
+            <a href="/get-a-quote?utm_source=business-life-insurance&utm_medium=site-link" className="btn btn-primary text-base">
               Get Your Exact Rate
             </a>
           </div>
@@ -382,7 +414,7 @@ export default function BusinessLifeInsurancePage() {
                   {[
                     "A single employee drives a significant portion of your revenue",
                     "Your company relies on specialized knowledge or relationships",
-                    "A key executive&apos;s absence would threaten operations or credit",
+                    "A key executive's absence would threaten operations or credit",
                     "You have an SBA loan or commercial debt requiring collateral",
                     "You employ licensed professionals (doctors, contractors, attorneys)",
                     "Your business is small or mid-sized and depends on a few key individuals",
@@ -401,9 +433,9 @@ export default function BusinessLifeInsurancePage() {
                     "You have one or more business partners",
                     "Your partnership agreement lacks a funded buy-sell provision",
                     "You want to keep the business in friendly hands if a partner dies",
-                    "You want to ensure fair compensation for a deceased partner&apos;s family",
+                    "You want to ensure fair compensation for a deceased partner's family",
                     "You own shares worth significant value that would be hard to liquidate",
-                    "You&apos;re planning for business succession or retirement transition",
+                    "You're planning for business succession or retirement transition",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3 text-charcoal/80 text-sm">
                       <span className="text-gold mt-0.5 shrink-0 font-bold">&bull;</span>
@@ -426,33 +458,7 @@ export default function BusinessLifeInsurancePage() {
             <p className="text-charcoal/60 text-sm mt-6">Getting your business covered is simpler than you think.</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {[
-              {
-                step: "01",
-                title: "Tell Us About Your Business",
-                desc: "Coverage type, key person details, amount needed. Takes about 2 minutes.",
-              },
-              {
-                step: "02",
-                title: "Compare Top Carrier Rates",
-                desc: "We shop 50+ insurers to find the best rates and terms for your specific situation.",
-              },
-              {
-                step: "03",
-                title: "Apply & Get Covered",
-                desc: "Seth guides you through the application. No jargon, no pressure. Policies can issue in days.",
-              },
-            ].map((item) => (
-              <div key={item.step} className="text-center p-6">
-                <div className="w-14 h-14 rounded-full bg-navy text-gold heading-serif text-xl flex items-center justify-center mx-auto mb-5">
-                  {item.step}
-                </div>
-                <h3 className="heading-serif text-xl text-navy mb-3">{item.title}</h3>
-                <p className="text-charcoal/70 text-sm leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
+          <HowItWorksSteps />
         </div>
       </section>
 
@@ -473,10 +479,10 @@ export default function BusinessLifeInsurancePage() {
               </p>
             </div>
             <div className="text-center">
-              <div className="text-4xl heading-serif text-gold mb-2">50+</div>
+              <div className="text-4xl heading-serif text-gold mb-2">30+</div>
               <p className="text-sm uppercase tracking-widest text-white/50 mb-3">Top Carriers</p>
               <p className="text-white/70 text-sm leading-relaxed">
-                As an independent agency, we represent every major insurer &mdash; not just one or two. You get real choice.
+                As an independent agency, we represent every major insurer, not just one or two. You get real choice.
               </p>
             </div>
             <div className="text-center">
@@ -492,10 +498,10 @@ export default function BusinessLifeInsurancePage() {
             <p className="text-white/80 text-base leading-relaxed text-center italic">
               &ldquo;I&apos;ve spent 30+ years helping business owners protect what they&apos;ve built. 
               Whether you need key person coverage, a buy-sell funded with life insurance, 
-              or loan collateral to satisfy a lender &mdash; I&apos;ll find you the best option 
+              or loan collateral to satisfy a lender, I&apos;ll find you the best option 
               and walk you through every step.&rdquo;
             </p>
-            <p className="text-gold text-sm mt-4 text-center">&mdash; Seth Legatowicz, SJL Insurance Agency</p>
+            <p className="text-gold text-sm mt-4 text-center">Powered by SJL Insurance Agency</p>
           </div>
         </div>
       </section>
@@ -531,10 +537,10 @@ export default function BusinessLifeInsurancePage() {
           </h2>
           <div className="gold-divider mx-auto mb-6" />
           <p className="text-charcoal/70 text-lg max-w-2xl mx-auto mb-8">
-            No obligation. No pressure. Just straight answers and the best rates from 50+ carriers.
-            Seth will personally guide you through the process.
+            No obligation. No pressure. Just straight answers and the best rates from 30+ carriers.
+            Our licensed team will personally guide you through the process.
           </p>
-          <a href="/get-a-quote" className="btn btn-primary text-base mb-4">
+          <a href="/get-a-quote?utm_source=business-life-insurance&utm_medium=site-link" className="btn btn-primary text-base mb-4">
             Get Your Free Business Quote
           </a>
           <p className="text-charcoal/50 text-sm">

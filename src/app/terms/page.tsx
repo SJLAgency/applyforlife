@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms & Conditions | SJL Insurance Agency | ApplyForLife",
   description:
     "SJL Insurance Agency terms and conditions governing the use of our website, services, and SMS communications.",
@@ -28,7 +29,7 @@ export default function TermsPage() {
           <div className="prose prose-lg text-charcoal/80 space-y-6">
             <h2 className="heading-serif text-2xl text-navy mt-8 mb-4">1. Acceptance of Terms</h2>
             <p>
-              By accessing or using the ApplyForLife website (the &ldquo;Site&rdquo;) operated by SJL Insurance Agency and Seth Legatowicz (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;), you agree to be bound by these Terms &amp; Conditions. If you do not agree, please do not use the Site.
+              By accessing or using the ApplyForLife website (the &ldquo;Site&rdquo;) operated by SJL Insurance Agency, LLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;), you agree to be bound by these Terms &amp; Conditions. If you do not agree, please do not use the Site.
             </p>
 
             <h2 className="heading-serif text-2xl text-navy mt-8 mb-4">2. Services</h2>
@@ -44,7 +45,7 @@ export default function TermsPage() {
               <li><strong>Message frequency:</strong> Message frequency varies. You may receive between 1&ndash;10 messages per month depending on your activity.</li>
               <li><strong>Message and data rates may apply.</strong> Standard carrier charges may apply to SMS communications.</li>
               <li><strong>Opt-out:</strong> Reply &ldquo;STOP&rdquo; at any time to unsubscribe. You will receive a confirmation message and no further SMS messages unless you re-opt in.</li>
-              <li><strong>Help:</strong> Reply &ldquo;HELP&rdquo; for assistance, or contact us at seth@sjlagency.com.</li>
+              <li><strong>Help:</strong> Reply &ldquo;HELP&rdquo; for assistance, or contact us at team@sjlagency.com.</li>
               <li><strong>Supported carriers:</strong> SMS is supported by major US carriers including AT&amp;T, Verizon, T-Mobile, and U.S. Cellular.</li>
                             <li><strong>Carrier disclaimer:</strong> Carriers are not liable for delayed or undelivered messages.</li>
                             <li><strong>Program name:</strong> SJL Insurance Agency SMS Alerts (ApplyForLife).</li>',
@@ -85,10 +86,8 @@ export default function TermsPage() {
               For questions about these Terms &amp; Conditions, please contact us:
             </p>
             <p>
-              <strong>SJL Insurance Agency</strong><br />
-              Seth Legatowicz<br />
-              <a href="mailto:seth@sjlagency.com" className="text-sage hover:underline">seth@sjlagency.com</a><br />
-              Garland, TX
+              <strong>SJL Insurance Agency, LLC</strong><br />
+              <a href="mailto:team@sjlagency.com" className="text-sage hover:underline">team@sjlagency.com</a>
             </p>
           </div>
         </div>

@@ -2,9 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/permanent-life" },
   title: "Permanent Life Insurance | ApplyForLife",
   description:
-    "Whole Life, Universal Life, and Indexed Universal Life — lifetime coverage that builds cash value. Compare options from 50+ carriers.",
+    "Whole Life, Universal Life, and Indexed Universal Life, lifetime coverage that builds cash value. Compare options from 30+ carriers.",
 };
 
 export default function PermanentLifePage() {
@@ -14,12 +15,12 @@ export default function PermanentLifePage() {
       <section className="bg-navy text-white py-20 md:py-28">
         <div className="container-main text-center animate-fade-in-up">
           <h1 className="heading-serif text-3xl md:text-5xl lg:text-6xl leading-tight mb-6 max-w-4xl mx-auto">
-            Permanent Life Insurance &mdash; Lifetime Coverage That Grows With You
+            Permanent Life Insurance ,  Lifetime Coverage That Grows With You
           </h1>
           <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-8">
-            Whole Life, Universal Life, and Indexed Universal Life &mdash; find the right fit.
+            Whole Life, Universal Life, and Indexed Universal Life ,  find the right fit.
           </p>
-          <a href="/get-a-quote" className="btn btn-primary text-base">
+          <a href="/get-a-quote?utm_source=permanent-life&utm_medium=site-link" className="btn btn-primary text-base">
             Explore Permanent Life Options
           </a>
         </div>
@@ -31,7 +32,14 @@ export default function PermanentLifePage() {
           <h2 className="heading-serif text-3xl md:text-4xl text-navy mb-4">What Is Permanent Life?</h2>
           <div className="gold-divider mb-8" />
           <p className="text-charcoal/80 text-lg leading-relaxed max-w-4xl mb-12">
-            Unlike term life, permanent life insurance covers you for your entire lifetime &mdash; not just a set number of years. It also builds cash value over time that you can borrow against or use for retirement income. It&apos;s more than insurance; it&apos;s a financial tool.
+            Unlike term life, permanent life insurance covers you for your entire lifetime ,  not just a set number of years. It also builds cash value over time that you can borrow against or use for retirement income. It&apos;s more than insurance; it&apos;s a financial tool.
+          </p>
+          <p className="text-charcoal/80 text-lg leading-relaxed max-w-4xl mb-12">
+            Carrier matters here too. Some carriers add living benefits and rewards on top of the death benefit, like the{" "}
+            <Link href="/blog/john-hancock-vitality-program-rewards" className="underline text-navy font-medium hover:text-sage">
+              John Hancock Vitality program
+            </Link>
+            , which pays policyholders back for staying active. That is worth weighing alongside the premium itself.
           </p>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -80,11 +88,30 @@ export default function PermanentLifePage() {
               </li>
             ))}
           </ul>
-          <div className="mt-12 text-center">
-            <a href="/get-a-quote" className="btn btn-primary text-base">
+          <div className="mt-12 text-center flex items-center justify-center gap-6 flex-wrap">
+            <a href="/get-a-quote?utm_source=permanent-life&utm_medium=site-link" className="btn btn-primary text-base">
               Explore Permanent Life Options
             </a>
+            <a href="/faqs/term-life-vs-whole-life" className="text-sm text-navy/60 hover:text-gold transition-colors font-medium">
+              Term vs. whole life: which is better?
+            </a>
           </div>
+        </div>
+      </section>
+
+      {/* Business Life CTA */}
+      <section className="bg-navy text-white py-16 md:py-20">
+        <div className="container-main text-center">
+          <h2 className="heading-serif text-3xl md:text-4xl mb-4">
+            Protecting Your Business?
+          </h2>
+          <p className="text-white/80 max-w-2xl mx-auto mb-8 text-lg">
+            Key Person coverage, Buy-Sell agreements, and Loan Collateral insurance,
+            from 30+ top carriers.
+          </p>
+          <a href="/business-life-insurance" className="btn btn-gold text-base shadow-lg">
+            Explore Business Life Insurance
+          </a>
         </div>
       </section>
     </>

@@ -3,12 +3,16 @@ import type { Metadata } from "next";
 import { posts as allPosts } from "@/data/posts";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog | ApplyForLife",
   description:
-    "Life insurance tips, advice, and insights from Seth Legatowicz of SJL Insurance Agency. Learn about term life, whole life, disability, LTC, and more.",
+    "Life insurance tips, advice, and insights from the ApplyForLife licensed team. Learn about term life, whole life, disability, LTC, and more.",
 };
 
-const posts = [...allPosts].sort(
+// `hidden` posts are de-listed here (they stay live at their URL) so this site and
+// sjlagency.com do not compete for the same query. See the slug split in
+// references/ in the dual-site-blog-publishing skill.
+const posts = allPosts.filter((p) => !p.hidden).sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
 );
 
@@ -22,7 +26,7 @@ export default function BlogPage() {
             Insurance Insights
           </h1>
           <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
-            Real talk about life insurance, financial protection, and planning for the future — straight from Seth.
+            Real talk about life insurance, financial protection, and planning for the future, straight from our licensed insurance professionals.
           </p>
         </div>
       </section>

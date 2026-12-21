@@ -1,0 +1,86 @@
+[
+  {
+    "face": 250000,
+    "age": 30,
+    "sex": "M",
+    "monthly": 12.48,
+    "company": "Independent Order of Foresters"
+  },
+  {
+    "face": 250000,
+    "age": 30,
+    "sex": "F",
+    "monthly": 10.77,
+    "company": "Banner Life Insurance Company"
+  },
+  {
+    "face": 250000,
+    "age": 40,
+    "sex": "M",
+    "monthly": 16.63,
+    "company": "Independent Order of Foresters"
+  },
+  {
+    "face": 250000,
+    "age": 40,
+    "sex": "F",
+    "monthly": 15.05,
+    "company": "Banner Life Insurance Company"
+  },
+  {
+    "face": 250000,
+    "age": 50,
+    "sex": "M",
+    "monthly": 38.73,
+    "company": "Independent Order of Foresters"
+  },
+  {
+    "face": 250000,
+    "age": 50,
+    "sex": "F",
+    "monthly": 30.3,
+    "company": "Banner Life Insurance Company"
+  },
+  {
+    "face": 1000000,
+    "age": 30,
+    "sex": "M",
+    "monthly": 28.88,
+    "company": "Independent Order of Foresters"
+  },
+  {
+    "face": 1000000,
+    "age": 30,
+    "sex": "F",
+    "monthly": 22.76,
+    "company": "Independent Order of Foresters"
+  },
+  {
+    "face": 1000000,
+    "age": 40,
+    "sex": "M",
+    "monthly": 46.38,
+    "company": "Independent Order of Foresters"
+  },
+  {
+    "face": 1000000,
+    "age": 40,
+    "sex": "F",
+    "monthly": 39.9,
+    "company": "Banner Life Insurance Company"
+  },
+  {
+    "face": 1000000,
+    "age": 50,
+    "sex": "M",
+    "monthly": 129.51,
+    "company": "Independent Order of Foresters"
+  },
+  {
+    "face": 1000000,
+    "age": 50,
+    "sex": "F",
+    "monthly": 97.13,
+    "company": "Independent Order of Foresters"
+  }
+]

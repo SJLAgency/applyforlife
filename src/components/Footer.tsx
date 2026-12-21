@@ -4,13 +4,15 @@ const footerLinks = {
   Products: [
     { href: '/term-life', label: 'Term Life Insurance' },
     { href: '/business-life-insurance', label: 'Business Life Insurance' },
+    { href: '/key-man-insurance', label: 'Key Person Insurance' },
     { href: '/permanent-life', label: 'Permanent Life Insurance' },
-    { href: '/disability-ltc-annuities', label: 'Disability Insurance' },
-    { href: '/disability-ltc-annuities', label: 'Long Term Care' },
-    { href: '/disability-ltc-annuities', label: 'Annuities' },
+    { href: '/disability', label: 'Disability Insurance' },
+    { href: '/long-term-care', label: 'Long Term Care' },
+    { href: '/annuities', label: 'Annuities' },
+    { href: '/travel-insurance', label: 'Travel Insurance' },
   ],
   Company: [
-    { href: '/about', label: 'About SJL Insurance Agency' },
+    { href: '/about', label: 'About ApplyForLife' },
     { href: '/about', label: 'How It Works' },
     { href: '/contact', label: 'Contact Us' },
   ],
@@ -18,6 +20,9 @@ const footerLinks = {
     { href: '/blog', label: 'Blog' },
     { href: '/get-a-quote', label: 'Get a Quote' },
     { href: '/term-life', label: 'Compare Rates' },
+    { href: '/life-insurance/coverage-amounts', label: 'Coverage Amounts' },
+    { href: '/life-insurance/how-much-do-i-need', label: 'Coverage Calculator' },
+    { href: '/life-insurance/texas', label: 'Life Insurance by State' },
   ],
 };
 
@@ -30,13 +35,13 @@ export default function Footer() {
           <div>
             <h3 className="text-xl heading-serif mb-4">ApplyForLife</h3>
             <p className="text-white/60 text-sm leading-relaxed mb-4">
-              Powered by SJL Insurance Agency — Protecting families coast to coast for over 30 years.
+              Powered by SJL Insurance Agency, Protecting families coast to coast for over 30 years.
               Licensed in 40+ states. Representing 30+ top carriers.
             </p>
             <div className="text-white/60 text-sm space-y-1">
-              <p>214-272-2769</p>
-              <p>hello@applyforlife.com</p>
-              <a href="/get-a-quote" className="text-gold hover:text-gold/80 transition-colors">
+              <a href="tel:2142722769" className="block text-white/60 hover:text-white transition-colors">214-272-2769</a>
+              <a href="mailto:applyforlife@sjlagency.com" className="block text-white/60 hover:text-white transition-colors">applyforlife@sjlagency.com</a>
+              <a href="/get-a-quote?utm_source=site-footer&utm_medium=site-link" className="text-gold hover:text-gold/80 transition-colors">
                 Get a Quote
               </a>
             </div>

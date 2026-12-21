@@ -1,8 +1,13 @@
 "use client";
 
+import QuoteTracking from "@/components/QuoteTracking";
+
 export default function GetAQuotePage() {
   return (
     <>
+      {/* UTM / referrer attribution capture */}
+      <QuoteTracking />
+
       {/* Hero */}
       <section className="bg-navy text-white py-20 md:py-28">
         <div className="container-main text-center animate-fade-in-up">
@@ -19,13 +24,14 @@ export default function GetAQuotePage() {
       <section className="bg-cream py-20 md:py-24">
         <div className="container-main">
           <div className="grid lg:grid-cols-3 gap-12 max-w-5xl mx-auto">
-            {/* Embedded Quoter */}
-            <div className="lg:col-span-2 bg-white rounded-xl p-8 shadow-sm border border-navy/5">
-              <div
-                dangerouslySetInnerHTML={{
-                  __html:
-                    '<insureio-embedded-quoter w-id="1048" instance-id="0"></insureio-embedded-quoter>',
-                }}
+            {/* CompuLife Website Quoter */}
+            <div className="lg:col-span-2 bg-white rounded-xl p-3 sm:p-6 lg:p-8 shadow-sm border border-navy/5">
+              <iframe 
+                src="https://www.compulife.net/website/2825/quoter.html"
+                style={{ width: '100%', minHeight: '750px', border: 'none', borderRadius: '8px' }}
+                title="Life Insurance Quote Tool"
+                loading="lazy"
+                allow="clipboard-read; clipboard-write"
               />
 
               {/* SMS Consent */}
@@ -36,7 +42,7 @@ export default function GetAQuotePage() {
                 </label>
               </div>
 
-              <p className="text-center text-sm text-charcoal/50 mt-4">Your information is kept private and secure. By submitting, you agree to be contacted by Seth Legatowicz regarding your quote request.</p>
+              <p className="text-center text-sm text-charcoal/50 mt-4">Your information is kept private and secure. By submitting, you agree to be contacted by ApplyForLife regarding your quote request.</p>
             </div>
 
             {/* Sidebar Info */}
@@ -52,7 +58,7 @@ export default function GetAQuotePage() {
                   </li>
                   <li className="flex gap-2">
                     <span className="text-gold shrink-0">✓</span>
-                    No obligation — free quotes
+                    No obligation, free quotes
                   </li>
                   <li className="flex gap-2">
                     <span className="text-gold shrink-0">✓</span>
@@ -96,8 +102,8 @@ export default function GetAQuotePage() {
                   Not sure what you need?
                 </p>
                 <p className="text-white/70 text-sm leading-relaxed">
-                  No problem. Seth will listen to your situation and recommend
-                  the right coverage &mdash; no pressure, just honest advice.
+                  No problem. Our licensed agents will listen to your situation and recommend
+                  the right coverage, no pressure, just honest advice.
                 </p>
               </div>
             </div>
